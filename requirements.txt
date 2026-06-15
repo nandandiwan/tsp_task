@@ -1,0 +1,13 @@
+# Core numerics
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+torch>=2.1
+numba>=0.58
+
+# Notebook + plotting
+jupyter>=1.0
+notebook>=7.0
+nbformat>=5.9
+matplotlib>=3.7
+ipython>=8.0
