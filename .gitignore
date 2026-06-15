@@ -1,0 +1,102 @@
+# ============================================================================
+# .gitignore — keep the repo small enough to clone without git-lfs.
+#
+# Rule of thumb:
+#   * Ship the trained model checkpoints + small caches that the notebook
+#     needs to render every table and plot end-to-end.
+#   * Ignore the multi-GB raw training pools and other regeneratable artefacts.
+#
+# After ignoring everything below, `final/tsp.ipynb` still runs top-to-bottom
+# on a fresh clone (cell 62 loads the committed wildfire_gnn.pt, etc.).
+# The big data pools regenerate automatically the first time you run
+# `python -m tsp.train_wildfire_gnn ...` or `python -m tsp.experiments`.
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Python / Jupyter
+# ----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.Python
+.ipynb_checkpoints/
+*.ipynb_meta
+
+# ----------------------------------------------------------------------------
+# Editor / OS noise
+# ----------------------------------------------------------------------------
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ----------------------------------------------------------------------------
+# Multi-GB training data pools (regeneratable, do not commit)
+# ----------------------------------------------------------------------------
+# Part 1 training pools — re-created by `python -m tsp.experiments`
+experiment_cache/
+
+# Part 3 wildfire training pools — re-created by
+#   `python -m tsp.train_wildfire_gnn --cache-pool`
+# (the trained model itself, tsp/models/wildfire_gnn.pt, IS committed)
+final/nb_cache/wildfire_pool_*.pkl
+
+# ----------------------------------------------------------------------------
+# Stale / legacy artefacts (older training runs, abandoned experiments)
+# ----------------------------------------------------------------------------
+# Numbered backups of the canonical experiment CSVs (only the un-suffixed
+# version is used by the notebook).
+experiment_results_[0-9]*.csv
+experiment_history_[0-9]*.csv
+experiment_gradients_[0-9]*.csv
+
+# Cluster-GNN models from the abandoned Part-3 approach (not loaded by the
+# final notebook; ~11 MB total).
+tsp/models/cluster_gnn_*.pt
+tsp/models/cluster_gnn_*.json
+
+# Cluster-GNN training logs from the same abandoned attempt.
+logs/cluster_gnn_*.log
+
+# ----------------------------------------------------------------------------
+# Logs / transient run output
+# ----------------------------------------------------------------------------
+*.log
+nohup.out
+/tmp/train_wildfire.log
+
+# ----------------------------------------------------------------------------
+# LKH-3 build artefacts (binary + objects)
+#
+# The LKH source ships in LKH-3/SRC/. Users build it once with
+#   cd LKH-3 && make
+# which produces LKH-3/LKH (the binary the wrapper invokes).
+# Keeping the binary out of the repo means the same checkout works on Linux,
+# macOS, and Windows-WSL without confusion.
+# ----------------------------------------------------------------------------
+LKH-3/LKH
+LKH-3/SRC/OBJ/
+LKH-3/SRC/*.o
+
+# LKH scratch / runtime output
+LKH-3/*.tour
+LKH-3/*.par.out
+LKH-3/*.cand
+
+# ----------------------------------------------------------------------------
+# Notebook scratchpad output (the production notebook is final/tsp.ipynb)
+# ----------------------------------------------------------------------------
+gnn_analysis.ipynb_checkpoints/
+
+# ----------------------------------------------------------------------------
+# Environment / secrets (none currently in use, listed defensively)
+# ----------------------------------------------------------------------------
+.env
+.venv/
+venv/
+env/
+*.pem
